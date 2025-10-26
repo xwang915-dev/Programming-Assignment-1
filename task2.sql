@@ -34,21 +34,40 @@ INSERT INTO Publication VALUES
 (6, 'Graph Networks', 2021, 4, 'Eve Miller', 110);
 
 
--- Task 2.1: Total citations per venue, ordered by venue_name in ascending order.
 
+-- Task 2.1: Total citations per venue, ordered by venue_name in ascending order.
+SELECT Venue.name AS venue_name, SUM(Publication.citations) AS total_citations
+FROM Venue
+JOIN Publication ON Venue.venue_id = Publication.venue_id
+GROUP BY Venue.name
+ORDER BY venue_name ASC;
 
 
 -- Task 2.2: Average citations per author, ordered by author in ascending order.
-
+SELECT author, AVG(citations) AS avg_citations
+FROM Publication
+GROUP BY author
+ORDER BY author ASC;
 
 
 -- Task 2.3: Total citations for all conference publications
-
+SELECT SUM(Publication.citations) AS conference_citations
+FROM Publication
+JOIN Venue ON Publication.venue_id = Venue.venue_id
+WHERE Venue.type = 'Conference';
 
 
 -- Task 2.4 Average citations per venue type (Journal vs Conference), ordered by venue type in ascending order.
-
+SELECT Venue.type, AVG(Publication.citations) AS avg_citations
+FROM Venue
+JOIN Publication ON Venue.venue_id = Publication.venue_id
+GROUP BY Venue.type
+ORDER BY type ASC;
 
 
 -- Task 2.5 Authors with total citations above 150, ordered by author in ascending order.
-
+SELECT author, SUM(citations) AS total_citations
+FROM Publication
+GROUP BY author
+HAVING SUM(citations) > 150
+ORDER BY author ASC;
